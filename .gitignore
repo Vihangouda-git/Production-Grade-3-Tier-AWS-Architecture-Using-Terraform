@@ -5,3 +5,4 @@ crash.log
 *.tfvars
 *.tfvars.json
 *.exe
+*.terraform-provider-aws_v6.75.0_x5.exe
