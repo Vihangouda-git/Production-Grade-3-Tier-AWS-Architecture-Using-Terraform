@@ -4,6 +4,7 @@ variable "project_name" {
   default     = "three-tier-architecture"
 }
 
+#Hi
 variable "vpc_cidr" {
   description = "CIDR block for the VPC"
   type        = string
