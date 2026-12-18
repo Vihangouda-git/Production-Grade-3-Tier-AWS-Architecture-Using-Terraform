@@ -32,7 +32,7 @@ resource "aws_db_instance" "mysql" {
   vpc_security_group_ids = [aws_security_group.database.id]
 
   publicly_accessible = false
-  multi_az             = false
+  multi_az            = false
 
   backup_retention_period = 1
 
