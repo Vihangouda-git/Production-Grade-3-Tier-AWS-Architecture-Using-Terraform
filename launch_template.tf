@@ -9,7 +9,10 @@ resource "aws_launch_template" "app" {
   name_prefix   = "${var.project_name}-app-"
   image_id      = data.aws_ssm_parameter.al2023_ami.value
   instance_type = "t3.micro"
-
+  iam_instance_profile {
+    name = aws_iam_instance_profile.app.name
+  }
+  
   vpc_security_group_ids = [aws_security_group.app.id]
 
   monitoring {
