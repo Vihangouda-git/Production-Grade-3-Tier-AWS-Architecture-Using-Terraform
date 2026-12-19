@@ -35,3 +35,25 @@ resource "aws_iam_instance_profile" "app" {
   name = "${var.project_name}-ec2-instance-profile"
   role = aws_iam_role.ec2_ssm_role.name
 }
+# Allow EC2 application to retrieve the RDS credentials from Secrets Manager
+
+resource "aws_iam_role_policy" "secrets_manager_access" {
+  name = "${var.project_name}-secrets-manager-access"
+  role = aws_iam_role.ec2_ssm_role.id
+
+  policy = jsonencode({
+    Version = "2012-10-17"
+
+    Statement = [
+      {
+        Effect = "Allow"
+
+        Action = [
+          "secretsmanager:GetSecretValue"
+        ]
+
+        Resource = aws_db_instance.mysql.master_user_secret[0].secret_arn
+      }
+    ]
+  })
+}

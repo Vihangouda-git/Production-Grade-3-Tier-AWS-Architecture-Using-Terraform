@@ -1,0 +1,6 @@
+{
+  "MinHealthyPercentage": 100,
+  "MaxHealthyPercentage": 150,
+  "InstanceWarmup": 300,
+  "SkipMatching": true
+}
